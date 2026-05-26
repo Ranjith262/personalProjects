@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AEIS Star Academy – Primary 1 Practice</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sky1:#87CEEB; --sky2:#B8E4F7; --sun:#FFD700;
+  --green1:#5DB85D; --green2:#3E9B3E; --green3:#2D7A2D;
+  --mountain1:#6BAA6B; --mountain2:#4E8A4E; --mountain3:#98C878;
+  --river:#5AACDA; --cloud:#FFFFFF;
+  --card:#FFFEF5; --cardBorder:#FFD93D;
+  --blue:#007AFF; --green:#34C759; --orange:#FF9500;
+  --red:#FF3B30; --purple:#AF52DE; --teal:#00C9C9;
+  --yellow:#FFCC00; --pink:#FF6B9D;
+  --text:#2D2D2D; --muted:#888;
+  --radius:22px; --radius-sm:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body {
+  font-family:'Nunito',sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+  background:#87CEEB;
+}
+
+/* ═══════════════════════════════════
+   ANIMATED NATURE SCENE BACKGROUND
+════════════════════════════════════ */
+#scene {
+  position:fixed; inset:0; z-index:0;
+  overflow:hidden;
+}
+
+/* Sky gradient */
+.sky {
+  position:absolute; inset:0;
+  background:linear-gradient(180deg,#5BBFED 0%,#87CEEB 40%,#C8EAF8 70%,#D4F1B8 100%);
+}
+
+/* Sun */
+.sun {
+  position:absolute; top:6%; right:12%;
+  width:90px; height:90px;
+  border-radius:50%;
+  background:radial-gradient(circle,#FFE566,#FFB800);
+  box-shadow:0 0 40px 20px rgba(255,220,50,0.45);
+  animation:sunPulse 4s ease-in-out infinite;
+}
+@keyframes sunPulse{0%,100%{box-shadow:0 0 40px 20px rgba(255,220,50,0.45)}50%{box-shadow:0 0 70px 35px rgba(255,220,50,0.65)}}
+
+/* Sun rays */
+.sun-rays {
+  position:absolute; top:6%; right:12%;
+  width:90px; height:90px;
+  animation:rotateSun 20s linear infinite;
+}
+.sun-rays::before,.sun-rays::after {
+  content:'';position:absolute;
+  left:50%;top:50%;
+  width:130px;height:4px;
+  margin:-2px 0 0 -65px;
+  background:rgba(255,215,0,0.3);
+  border-radius:4px;
+}
+.sun-rays::after{transform:rotate(60deg)}
+
+@keyframes rotateSun{to{transform:rotate(360deg)}}
+
+/* CLOUDS */
+.cloud {
+  position:absolute;
+  background:#fff;
+  border-radius:50px;
+  animation:driftCloud linear infinite;
+  opacity:0.92;
+}
+.cloud::before,.cloud::after {
+  content:'';position:absolute;
+  background:#fff;
+  border-radius:50%;
+}
+.c1{width:120px;height:45px;top:8%;left:-140px;animation-duration:28s;animation-delay:0s}
+.c1::before{width:70px;height:70px;top:-30px;left:18px}
+.c1::after{width:50px;height:50px;top:-20px;left:60px}
+.c2{width:90px;height:35px;top:14%;left:-110px;animation-duration:22s;animation-delay:-8s;opacity:0.8}
+.c2::before{width:55px;height:55px;top:-25px;left:12px}
+.c2::after{width:40px;height:40px;top:-15px;left:45px}
+.c3{width:150px;height:55px;top:5%;left:-180px;animation-duration:35s;animation-delay:-15s}
+.c3::before{width:90px;height:90px;top:-40px;left:20px}
+.c3::after{width:65px;height:65px;top:-30px;left:75px}
+.c4{width:80px;height:30px;top:18%;left:-100px;animation-duration:25s;animation-delay:-20s;opacity:0.75}
+.c4::before{width:48px;height:48px;top:-22px;left:10px}
+.c4::after{width:35px;height:35px;top:-14px;left:40px}
+
+@keyframes driftCloud{from{left:-200px}to{left:110%}}
+
+/* MOUNTAINS (SVG-drawn inline) */
+.mountains-svg {
+  position:absolute;
+  bottom:28%;
+  left:0; right:0;
+  width:100%;
+  height:auto;
+}
+
+/* SCHOOL BUILDING */
+.school-wrap {
+  position:absolute;
+  bottom:calc(28% + 50px);
+  left:50%;
+  transform:translateX(-50%);
+  width:260px;
+  animation:schoolBob 5s ease-in-out infinite;
+}
+@keyframes schoolBob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-6px)}}
+
+/* TREES */
+.tree {
+  position:absolute;
+  bottom:calc(28% + 2px);
+  animation:treeSway 3s ease-in-out infinite;
+  transform-origin:bottom center;
+}
+@keyframes treeSway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.tree1{left:8%;animation-delay:0s}
+.tree2{left:16%;animation-delay:0.5s}
+.tree3{right:10%;animation-delay:1s}
+.tree4{right:20%;animation-delay:1.5s}
+.tree5{left:40%;animation-delay:0.3s;transform-origin:bottom}
+
+/* RIVER */
+.river-svg {
+  position:absolute;
+  bottom:28%;
+  left:0; right:0;
+  width:100%;
+}
+
+/* GROUND */
+.ground {
+  position:absolute;
+  bottom:0; left:0; right:0;
+  height:28%;
+  background:linear-gradient(180deg,#7EC850 0%,#5DB840 40%,#4A9B30 100%);
+  border-radius:40% 40% 0 0 / 10px 10px 0 0;
+}
+.ground::before {
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:12px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.15),transparent);
+  border-radius:inherit;
+}
+
+/* FLOWERS */
+.flower {
+  position:absolute; bottom:calc(28% + 2px);
+  font-size:22px;
+  animation:flowerBob 2.5s ease-in-out infinite;
+}
+@keyframes flowerBob{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-6px) rotate(5deg)}}
+
+/* BIRDS */
+.bird {
+  position:absolute;
+  font-size:18px;
+  animation:birdFly linear infinite;
+  top:20%;
+}
+.bird1{animation-duration:18s;animation-delay:0s;top:12%}
+.bird2{animation-duration:24s;animation-delay:-9s;top:20%}
+.bird3{animation-duration:15s;animation-delay:-5s;top:9%}
+@keyframes birdFly{
+  0%{left:-5%;transform:scaleX(1)}
+  49%{transform:scaleX(1)}
+  50%{transform:scaleX(-1)}
+  100%{left:105%;transform:scaleX(-1)}
+}
+
+/* BUTTERFLIES */
+.butterfly {
+  position:absolute;
+  font-size:20px;
+  animation:butterflyFloat ease-in-out infinite;
+}
+.bf1{bottom:calc(28%+30px);left:25%;animation-duration:4s;animation-delay:0s}
+.bf2{bottom:calc(28%+50px);right:30%;animation-duration:3.5s;animation-delay:1s}
+@keyframes butterflyFloat{
+  0%{transform:translateY(0) rotate(-5deg)}
+  25%{transform:translateY(-20px) rotate(5deg)}
+  50%{transform:translateY(-5px) rotate(-3deg)}
+  75%{transform:translateY(-25px) rotate(8deg)}
+  100%{transform:translateY(0) rotate(-5deg)}
+}
+
+/* ═══════════════════════════════════
+   CONTENT LAYER
+════════════════════════════════════ */
+.content-wrap {
+  position:relative; z-index:10;
+  min-height:100vh;
+  display:flex; flex-direction:column;
+}
+
+/* HEADER */
+header {
+  background:rgba(255,255,255,0.88);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:3px solid #FFD93D;
+  padding:10px 20px;
+  display:flex; align-items:center; justify-content:space-between;
+  position:sticky; top:0; z-index:100;
+  box-shadow:0 4px 20px rgba(0,0,0,0.1);
+}
+
+.logo {
+  display:flex; align-items:center; gap:10px;
+  font-family:'Fredoka One',cursive;
+  font-size:1.5rem;
+  color:#FF6B35;
+  text-shadow:2px 2px 0 #FFD93D;
+}
+
+.logo-star {
+  width:42px;height:42px;
+  background:linear-gradient(135deg,#FFD93D,#FF6B35);
+  border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;
+  box-shadow:0 4px 12px rgba(255,107,53,0.4);
+  animation:starSpin 4s ease-in-out infinite;
+}
+@keyframes starSpin{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(10deg) scale(1.1)}}
+
+.header-right{display:flex;align-items:center;gap:10px}
+
+.score-pill {
+  display:flex;align-items:center;gap:6px;
+  background:linear-gradient(135deg,#FFD93D,#FF9500);
+  color:white; padding:8px 18px;
+  border-radius:50px;
+  font-weight:900; font-size:1rem;
+  box-shadow:0 4px 15px rgba(255,149,0,0.4);
+  animation:scorePulse 2s ease-in-out infinite alternate;
+}
+@keyframes scorePulse{from{box-shadow:0 4px 15px rgba(255,149,0,0.3)}to{box-shadow:0 6px 25px rgba(255,149,0,0.7)}}
+
+.shuffle-btn {
+  padding:8px 16px;
+  border:none; border-radius:50px;
+  background:linear-gradient(135deg,#00C9C9,#007AFF);
+  color:white; font-family:'Nunito',sans-serif;
+  font-weight:800; font-size:0.85rem;
+  cursor:pointer;
+  box-shadow:0 4px 12px rgba(0,122,255,0.3);
+  transition:transform 0.2s;
+}
+.shuffle-btn:hover{transform:scale(1.05) rotate(-3deg)}
+
+/* MAIN */
+main {
+  flex:1;
+  max-width:900px; margin:0 auto;
+  padding:24px 16px 80px;
+  width:100%;
+}
+
+/* HERO BANNER */
+.hero {
+  background:rgba(255,255,255,0.9);
+  backdrop-filter:blur(10px);
+  border-radius:28px;
+  padding:22px 26px;
+  margin-bottom:20px;
+  border:3px solid #FFD93D;
+  box-shadow:0 8px 30px rgba(0,0,0,0.08);
+  text-align:center;
+  animation:heroIn 0.7s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+@keyframes heroIn{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+
+.hero h1 {
+  font-family:'Fredoka One',cursive;
+  font-size:clamp(1.6rem,4vw,2.4rem);
+  background:linear-gradient(135deg,#FF6B35,#FF9500,#FFD93D);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  margin-bottom:6px;
+}
+
+.hero p {
+  color:#666; font-size:0.95rem;
+  font-weight:600; margin-bottom:0;
+}
+
+/* STATS */
+.stats-row {
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:10px; margin-bottom:18px;
+}
+.stat-card {
+  background:rgba(255,255,255,0.9);
+  border-radius:16px; padding:12px 8px;
+  text-align:center;
+  border:2px solid rgba(255,255,255,0.8);
+  box-shadow:0 4px 16px rgba(0,0,0,0.07);
+  transition:transform 0.2s;
+}
+.stat-card:hover{transform:translateY(-3px)}
+.stat-num{font-family:'Fredoka One',cursive;font-size:1.8rem;line-height:1}
+.stat-lbl{font-size:0.7rem;color:#888;font-weight:700;margin-top:2px}
+
+/* PROGRESS */
+.progress-wrap {
+  background:rgba(255,255,255,0.9);
+  border-radius:18px; padding:14px 18px;
+  margin-bottom:16px;
+  box-shadow:0 4px 16px rgba(0,0,0,0.07);
+  border:2px solid rgba(255,255,255,0.8);
+}
+.prog-label{display:flex;justify-content:space-between;font-weight:800;font-size:0.88rem;margin-bottom:8px;color:#444}
+.prog-bar{height:14px;background:#E8E8E8;border-radius:20px;overflow:hidden}
+.prog-fill{
+  height:100%;
+  background:linear-gradient(90deg,#34C759,#00C9C9,#007AFF);
+  border-radius:20px;
+  transition:width 0.7s cubic-bezier(0.34,1.56,0.64,1);
+  width:0;
+  box-shadow:0 2px 8px rgba(0,200,100,0.3);
+}
+
+/* FILTERS */
+.filter-section {
+  background:rgba(255,255,255,0.88);
+  border-radius:20px; padding:14px 18px;
+  margin-bottom:18px;
+  box-shadow:0 4px 16px rgba(0,0,0,0.07);
+}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.filter-row:last-child{margin-bottom:0}
+.filter-label{font-size:0.78rem;font-weight:800;color:#888;margin-right:4px;white-space:nowrap}
+
+.tab-btn,.diff-btn {
+  padding:7px 16px; border:2px solid #E8E8E8;
+  border-radius:50px; background:white;
+  font-family:'Nunito',sans-serif; font-weight:800;
+  font-size:0.8rem; cursor:pointer; color:#888;
+  transition:all 0.2s cubic-bezier(0.34,1.56,0.64,1);
+}
+.tab-btn:hover,.diff-btn:hover{transform:translateY(-2px) scale(1.04);border-color:#FFD93D}
+
+.tab-btn.active,.diff-btn.active{color:white;border-color:transparent;transform:translateY(-2px) scale(1.05);box-shadow:0 5px 18px rgba(0,0,0,0.18)}
+.tab-btn[data-tab="all"].active{background:linear-gradient(135deg,#FF6B35,#FF9500)}
+.tab-btn[data-tab="english"].active{background:linear-gradient(135deg,#34C759,#00C9C9)}
+.tab-btn[data-tab="math"].active{background:linear-gradient(135deg,#FF9500,#FF3B30)}
+.diff-btn[data-diff="1"].active{background:linear-gradient(135deg,#34C759,#5DE08A)}
+.diff-btn[data-diff="2"].active{background:linear-gradient(135deg,#00C9C9,#007AFF)}
+.diff-btn[data-diff="3"].active{background:linear-gradient(135deg,#FF9500,#FF6B35)}
+.diff-btn[data-diff="all"].active{background:linear-gradient(135deg,#666,#333)}
+
+/* QUESTIONS */
+#questionsGrid{display:flex;flex-direction:column;gap:16px}
+
+.q-card {
+  background:rgba(255,254,245,0.96);
+  border-radius:var(--radius);
+  padding:22px 20px;
+  border-left:6px solid #E8E8E8;
+  box-shadow:0 4px 20px rgba(0,0,0,0.08),0 2px 8px rgba(0,0,0,0.04);
+  transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  animation:cardIn 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+  border:2px solid rgba(255,217,61,0.3);
+  border-left:6px solid #ddd;
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(0.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.q-card:hover{transform:translateY(-4px);box-shadow:0 12px 35px rgba(0,0,0,0.12)}
+
+.q-card[data-diff="1"]{border-left-color:#34C759}
+.q-card[data-diff="2"]{border-left-color:#00C9C9}
+.q-card[data-diff="3"]{border-left-color:#FF9500}
+.q-card.correct{background:rgba(52,199,89,0.07);border-color:rgba(52,199,89,0.4);border-left-color:#34C759}
+.q-card.wrong{background:rgba(255,59,48,0.07);border-color:rgba(255,59,48,0.3);border-left-color:#FF3B30}
+
+.q-header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
+.q-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+.q-num{
+  width:32px;height:32px;border-radius:50%;
+  background:linear-gradient(135deg,#FFD93D,#FF9500);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:0.85rem;color:white;
+  flex-shrink:0;
+  box-shadow:0 3px 8px rgba(255,149,0,0.35);
+}
+
+.q-tag{padding:4px 12px;border-radius:50px;font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.tag-english{background:rgba(52,199,89,0.15);color:#1a8c3c}
+.tag-math{background:rgba(255,149,0,0.15);color:#c46200}
+
+.diff-badge{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:50px;font-size:0.7rem;font-weight:800}
+.diff-badge[data-d="1"]{background:rgba(52,199,89,0.15);color:#1a8c3c}
+.diff-badge[data-d="2"]{background:rgba(0,201,201,0.15);color:#006f6f}
+.diff-badge[data-d="3"]{background:rgba(255,149,0,0.15);color:#c46200}
+
+.q-source{font-size:0.68rem;color:#aaa;font-weight:600;white-space:nowrap}
+
+.q-text{font-size:1.08rem;font-weight:800;line-height:1.55;color:#2D2D2D;margin-bottom:18px}
+
+/* OPTIONS */
+.options-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+@media(max-width:500px){.options-grid{grid-template-columns:1fr}}
+
+.option-btn {
+  padding:11px 15px;
+  border:2.5px solid #E8E8E8; border-radius:14px;
+  background:#FAFAFA;
+  font-family:'Nunito',sans-serif; font-size:0.92rem; font-weight:700;
+  cursor:pointer; text-align:left;
+  display:flex; align-items:center; gap:10px;
+  transition:all 0.2s cubic-bezier(0.34,1.56,0.64,1);
+  color:#2D2D2D;
+}
+.option-btn:hover:not(:disabled){border-color:#FFD93D;background:#FFFAED;transform:scale(1.02)}
+.option-btn.selected{border-color:#007AFF;background:rgba(0,122,255,0.07);color:#007AFF}
+.option-btn.correct-ans{border-color:#34C759!important;background:rgba(52,199,89,0.1)!important;color:#1a8c3c!important}
+.option-btn.wrong-ans{border-color:#FF3B30!important;background:rgba(255,59,48,0.08)!important;color:#c0392b!important}
+
+.opt-label{
+  width:28px;height:28px;border-radius:50%;
+  border:2px solid #ddd;background:white;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.78rem;font-weight:900;flex-shrink:0;
+  transition:all 0.2s;
+}
+
+/* TYPE-IN */
+.type-in-wrap{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.type-input{
+  flex:1;min-width:140px;
+  padding:12px 18px;
+  border:2.5px solid #E8E8E8;border-radius:14px;
+  font-family:'Nunito',sans-serif;font-size:1rem;font-weight:700;
+  background:#FAFAFA;color:#2D2D2D;outline:none;
+  transition:border-color 0.2s;
+}
+.type-input:focus{border-color:#FFD93D;background:white}
+.type-input.correct{border-color:#34C759;background:rgba(52,199,89,0.06)}
+.type-input.wrong{border-color:#FF3B30;background:rgba(255,59,48,0.06)}
+
+.submit-btn{
+  padding:12px 22px;border:none;border-radius:14px;
+  background:linear-gradient(135deg,#007AFF,#00C9C9);
+  color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.9rem;
+  cursor:pointer;white-space:nowrap;
+  box-shadow:0 4px 12px rgba(0,122,255,0.3);
+  transition:all 0.2s cubic-bezier(0.34,1.56,0.64,1);
+}
+.submit-btn:hover:not(:disabled){transform:scale(1.05);box-shadow:0 6px 18px rgba(0,122,255,0.4)}
+.submit-btn:disabled{opacity:0.45;cursor:not-allowed}
+
+/* FEEDBACK */
+.feedback{padding:12px 16px;border-radius:14px;font-size:0.9rem;font-weight:800;display:none;align-items:center;gap:8px;animation:feedPop 0.4s cubic-bezier(0.34,1.56,0.64,1) forwards}
+@keyframes feedPop{from{opacity:0;transform:scale(0.9)}to{opacity:1;transform:scale(1)}}
+.feedback.show{display:flex}
+.feedback.correct-fb{background:rgba(52,199,89,0.12);color:#1a7a36}
+.feedback.wrong-fb{background:rgba(255,59,48,0.1);color:#c0392b}
+
+/* BURST */
+.burst{position:fixed;pointer-events:none;z-index:9999;width:10px;height:10px}
+.burst-piece{position:absolute;width:10px;height:10px;border-radius:3px;animation:burstOut 0.9s cubic-bezier(0.34,1.56,0.64,1) forwards}
+@keyframes burstOut{to{transform:translate(var(--tx),var(--ty)) rotate(var(--r)) scale(0);opacity:0}}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);backdrop-filter:blur(8px);z-index:1000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.3s}
+.modal-overlay.show{opacity:1;pointer-events:all}
+.modal{background:white;border-radius:28px;padding:36px 28px;max-width:340px;width:90%;text-align:center;transform:scale(0.8);transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1);box-shadow:0 30px 80px rgba(0,0,0,0.2);border:3px solid #FFD93D}
+.modal-overlay.show .modal{transform:scale(1)}
+.modal-emoji{font-size:3.5rem;display:block;margin-bottom:8px;animation:celebBounce 0.6s cubic-bezier(0.34,1.56,0.64,1)}
+@keyframes celebBounce{0%{transform:scale(0)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+.modal h2{font-family:'Fredoka One',cursive;font-size:2rem;color:#FF6B35;margin-bottom:8px}
+.modal p{color:#666;font-size:1rem;margin-bottom:22px}
+.modal-btn{padding:14px 32px;border-radius:50px;border:none;background:linear-gradient(135deg,#FF6B35,#FF9500);color:white;font-family:'Fredoka One',cursive;font-size:1.1rem;cursor:pointer;transition:transform 0.2s;width:100%;box-shadow:0 6px 20px rgba(255,107,53,0.4)}
+.modal-btn:hover{transform:scale(1.03)}
+
+.empty-state{text-align:center;padding:60px 20px;color:#aaa}
+.empty-state span{font-size:4rem;display:block;margin-bottom:16px}
+
+/* SECTION HEADER */
+.section-header{
+  display:flex;align-items:center;gap:12px;
+  margin:28px 0 12px;
+  padding:14px 18px;
+  border-radius:18px;
+  box-shadow:0 4px 16px rgba(0,0,0,0.1);
+}
+.section-title{font-family:'Fredoka One',cursive;font-size:1.15rem;color:white}
+.section-sub{font-size:0.78rem;color:rgba(255,255,255,0.8);font-weight:700}
+
+@media(max-width:600px){
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  header{padding:8px 12px}
+  .logo span{display:none}
+}
+
+footer{
+  position:relative;z-index:10;
+  text-align:center;padding:20px;
+  color:rgba(255,255,255,0.8);
+  font-size:0.78rem;font-weight:600;
+  text-shadow:0 1px 4px rgba(0,0,0,0.2);
+}
+</style>
+</head>
+<body>
+
+<!-- ════════ ANIMATED SCENE ════════ -->
+<div id="scene">
+  <div class="sky"></div>
+
+  <!-- Sun -->
+  <div class="sun"></div>
+  <div class="sun-rays"></div>
+
+  <!-- Clouds -->
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+  <div class="cloud c3"></div>
+  <div class="cloud c4"></div>
+
+  <!-- Birds -->
+  <div class="bird bird1">🐦</div>
+  <div class="bird bird2">🐤</div>
+  <div class="bird bird3">🦋</div>
+
+  <!-- Mountains SVG -->
+  <svg class="mountains-svg" viewBox="0 0 1440 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet">
+    <!-- Far mountains -->
+    <polygon points="0,300 160,80 320,300" fill="#8BC98B" opacity="0.6"/>
+    <polygon points="200,300 420,40 640,300" fill="#7ABD7A" opacity="0.65"/>
+    <polygon points="500,300 680,90 860,300" fill="#69B169" opacity="0.6"/>
+    <polygon points="750,300 960,30 1170,300" fill="#80C480" opacity="0.65"/>
+    <polygon points="1050,300 1260,70 1440,300" fill="#72B872" opacity="0.6"/>
+    <!-- Snow caps -->
+    <polygon points="410,52 420,40 430,52 420,48" fill="white" opacity="0.9"/>
+    <polygon points="948,42 960,30 972,42 960,38" fill="white" opacity="0.9"/>
+    <polygon points="148,92 160,80 172,92 160,88" fill="white" opacity="0.85"/>
+    <!-- Closer mountains -->
+    <polygon points="0,300 120,140 280,300" fill="#5DA85D"/>
+    <polygon points="180,300 380,100 560,300" fill="#4E9B4E"/>
+    <polygon points="440,300 620,120 800,300" fill="#58A858"/>
+    <polygon points="680,300 900,95 1100,300" fill="#4A974A"/>
+    <polygon points="980,300 1180,130 1360,300" fill="#52A052"/>
+    <polygon points="1260,300 1380,155 1440,300" fill="#5AAA5A"/>
+    <!-- Closer snow -->
+    <polygon points="368,112 380,100 392,112 380,108" fill="white" opacity="0.95"/>
+    <polygon points="888,107 900,95 912,107 900,103" fill="white" opacity="0.95"/>
+  </svg>
+
+  <!-- River SVG -->
+  <svg class="river-svg" viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" style="bottom:28%;height:80px" preserveAspectRatio="none">
+    <path d="M0,30 Q180,10 360,35 Q540,55 720,30 Q900,10 1080,38 Q1260,58 1440,28 L1440,60 Q1260,80 1080,60 Q900,42 720,58 Q540,78 360,58 Q180,36 0,58 Z" fill="#5AACDA" opacity="0.7"/>
+    <path d="M0,35 Q180,18 360,40 Q540,58 720,36 Q900,16 1080,42 Q1260,62 1440,34" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+    <!-- Ripple animations -->
+    <ellipse cx="300" cy="44" rx="30" ry="4" fill="rgba(255,255,255,0.3)">
+      <animate attributeName="cx" from="50" to="1400" dur="8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.4;0" dur="8s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="900" cy="38" rx="22" ry="3" fill="rgba(255,255,255,0.25)">
+      <animate attributeName="cx" from="200" to="1440" dur="12s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.3;0" dur="12s" repeatCount="indefinite"/>
+    </ellipse>
+  </svg>
+
+  <!-- Ground -->
+  <div class="ground"></div>
+
+  <!-- School Building SVG -->
+  <div class="school-wrap">
+    <svg viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg">
+      <!-- Main building -->
+      <rect x="30" y="80" width="200" height="120" fill="#F5E6C8" rx="4"/>
+      <!-- Roof -->
+      <polygon points="20,80 130,20 240,80" fill="#E8543A"/>
+      <!-- Roof detail -->
+      <polygon points="20,80 130,20 240,80 240,85 20,85" fill="#C43A20"/>
+      <!-- Flag pole -->
+      <line x1="130" y1="5" x2="130" y2="25" stroke="#8B6914" stroke-width="3"/>
+      <!-- Flag -->
+      <rect x="130" y="5" width="30" height="18" fill="#FF6B35" rx="2">
+        <animateTransform attributeName="transform" type="rotate" from="-3 130 5" to="3 130 5" dur="1.5s" repeatCount="indefinite" additive="sum"/>
+      </rect>
+      <!-- Windows - row 1 -->
+      <rect x="55" y="100" width="35" height="30" fill="#87CEEB" rx="4" stroke="#C4A882" stroke-width="1.5"/>
+      <rect x="112" y="100" width="35" height="30" fill="#87CEEB" rx="4" stroke="#C4A882" stroke-width="1.5"/>
+      <rect x="170" y="100" width="35" height="30" fill="#87CEEB" rx="4" stroke="#C4A882" stroke-width="1.5"/>
+      <!-- Window frames -->
+      <line x1="72" y1="100" x2="72" y2="130" stroke="#C4A882" stroke-width="1"/>
+      <line x1="55" y1="115" x2="90" y2="115" stroke="#C4A882" stroke-width="1"/>
+      <line x1="129" y1="100" x2="129" y2="130" stroke="#C4A882" stroke-width="1"/>
+      <line x1="112" y1="115" x2="147" y2="115" stroke="#C4A882" stroke-width="1"/>
+      <line x1="187" y1="100" x2="187" y2="130" stroke="#C4A882" stroke-width="1"/>
+      <line x1="170" y1="115" x2="205" y2="115" stroke="#C4A882" stroke-width="1"/>
+      <!-- Door -->
+      <rect x="105" y="148" width="50" height="52" fill="#8B6914" rx="4"/>
+      <rect x="108" y="151" width="20" height="46" fill="#A07820" rx="2"/>
+      <rect x="132" y="151" width="20" height="46" fill="#A07820" rx="2"/>
+      <circle cx="131" cy="178" r="3" fill="#FFD93D"/>
+      <!-- Steps -->
+      <rect x="95" y="195" width="70" height="5" fill="#D4C4A0" rx="2"/>
+      <!-- Sign -->
+      <rect x="70" y="58" width="120" height="18" fill="#FFD93D" rx="4"/>
+      <text x="130" y="71" text-anchor="middle" font-family="Fredoka One,cursive" font-size="10" fill="#FF6B35">AEIS STAR SCHOOL</text>
+      <!-- Chimney -->
+      <rect x="185" y="40" width="16" height="28" fill="#C43A20" rx="2"/>
+      <!-- Smoke -->
+      <circle cx="193" cy="32" r="7" fill="rgba(200,200,200,0.5)">
+        <animate attributeName="cy" values="32;20;10" dur="2s" repeatCount="indefinite"/>
+        <animate attributeName="r" values="7;11;15" dur="2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.5;0.3;0" dur="2s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="193" cy="32" r="5" fill="rgba(200,200,200,0.4)">
+        <animate attributeName="cy" values="32;18;8" dur="2s" begin="0.5s" repeatCount="indefinite"/>
+        <animate attributeName="r" values="5;9;14" dur="2s" begin="0.5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.4;0.2;0" dur="2s" begin="0.5s" repeatCount="indefinite"/>
+      </circle>
+    </svg>
+  </div>
+
+  <!-- Trees SVG -->
+  <div class="tree tree1">
+    <svg width="55" height="90" viewBox="0 0 55 90">
+      <rect x="22" y="60" width="11" height="30" fill="#6B4A1E" rx="3"/>
+      <polygon points="27,5 50,65 4,65" fill="#3A9B3A"/>
+      <polygon points="27,20 48,62 6,62" fill="#4DB04D"/>
+    </svg>
+  </div>
+  <div class="tree tree2">
+    <svg width="45" height="75" viewBox="0 0 45 75">
+      <rect x="18" y="50" width="9" height="25" fill="#6B4A1E" rx="2"/>
+      <polygon points="22,4 42,54 2,54" fill="#2D8B2D"/>
+      <polygon points="22,18 40,52 4,52" fill="#3FA83F"/>
+    </svg>
+  </div>
+  <div class="tree tree3">
+    <svg width="60" height="95" viewBox="0 0 60 95">
+      <rect x="24" y="62" width="12" height="33" fill="#7A5520" rx="3"/>
+      <polygon points="30,4 56,66 4,66" fill="#2E8B2E"/>
+      <polygon points="30,20 54,64 6,64" fill="#44AA44"/>
+    </svg>
+  </div>
+  <div class="tree tree4">
+    <svg width="40" height="68" viewBox="0 0 40 68">
+      <rect x="16" y="45" width="8" height="23" fill="#5E3E15" rx="2"/>
+      <polygon points="20,3 38,48 2,48" fill="#368036"/>
+      <polygon points="20,16 36,46 4,46" fill="#4A9E4A"/>
+    </svg>
+  </div>
+  <div class="tree tree5" style="left:42%;bottom:calc(28% + 2px)">
+    <svg width="50" height="82" viewBox="0 0 50 82">
+      <rect x="20" y="55" width="10" height="27" fill="#6B4A1E" rx="2"/>
+      <polygon points="25,3 47,58 3,58" fill="#329632"/>
+      <polygon points="25,16 45,56 5,56" fill="#48B448"/>
+    </svg>
+  </div>
+
+  <!-- Flowers -->
+  <div class="flower" style="left:5%;animation-delay:0s">🌸</div>
+  <div class="flower" style="left:12%;animation-delay:0.4s">🌼</div>
+  <div class="flower" style="left:22%;animation-delay:0.8s">🌺</div>
+  <div class="flower" style="right:8%;animation-delay:0.2s">🌻</div>
+  <div class="flower" style="right:18%;animation-delay:0.6s">🌸</div>
+  <div class="flower" style="right:28%;animation-delay:1s">🌼</div>
+  <div class="flower" style="left:55%;animation-delay:0.3s">🦋</div>
+  <div class="flower" style="left:65%;animation-delay:0.9s">🌺</div>
+
+  <!-- Rainbow (occasional) -->
+  <svg style="position:absolute;bottom:28%;left:-5%;width:55%;height:auto;opacity:0.35" viewBox="0 0 500 250" xmlns="http://www.w3.org/2000/svg">
+    <path d="M10,240 Q250,0 490,240" fill="none" stroke="#FF0000" stroke-width="12" opacity="0.7"/>
+    <path d="M25,240 Q250,20 475,240" fill="none" stroke="#FF7700" stroke-width="10" opacity="0.7"/>
+    <path d="M38,240 Q250,38 462,240" fill="none" stroke="#FFFF00" stroke-width="10" opacity="0.7"/>
+    <path d="M52,240 Q250,55 448,240" fill="none" stroke="#00AA00" stroke-width="10" opacity="0.7"/>
+    <path d="M66,240 Q250,72 434,240" fill="none" stroke="#0000FF" stroke-width="9" opacity="0.7"/>
+    <path d="M80,240 Q250,88 420,240" fill="none" stroke="#7B00FF" stroke-width="8" opacity="0.7"/>
+  </svg>
+</div>
+<!-- ════════ END SCENE ════════ -->
+
+<!-- CONTENT -->
+<div class="content-wrap">
+  <header>
+    <div class="logo">
+      <div class="logo-star">⭐</div>
+      <span>AEIS Star Academy</span>
+    </div>
+    <div class="header-right">
+      <button class="shuffle-btn" onclick="shuffleAndRender()">🔀 Shuffle</button>
+      <div class="score-pill">⭐ <span id="totalScore">0</span></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>🎒 Primary 1 Practice Hub!</h1>
+      <p>Fun English & Maths questions for P1 students • Shuffles every visit • Earn stars! 🌟</p>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-num" style="color:var(--blue)" id="statTotal">0</div>
+        <div class="stat-lbl">📚 Questions</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="color:var(--green)" id="statCorrect">0</div>
+        <div class="stat-lbl">✅ Correct</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="color:var(--orange)" id="statWrong">0</div>
+        <div class="stat-lbl">❌ Wrong</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="color:var(--purple)" id="statAcc">0%</div>
+        <div class="stat-lbl">🎯 Accuracy</div>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="prog-label">
+        <span>🚀 Progress</span>
+        <span id="progressText">0 / 0 answered</span>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+    </div>
+
+    <div class="filter-section">
+      <div class="filter-row">
+        <span class="filter-label">📖 Subject:</span>
+        <button class="tab-btn active" data-tab="all">🌟 All</button>
+        <button class="tab-btn" data-tab="english">📖 English</button>
+        <button class="tab-btn" data-tab="math">🔢 Maths</button>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">⭐ Difficulty:</span>
+        <button class="diff-btn active" data-diff="all">All</button>
+        <button class="diff-btn" data-diff="1">⭐ Starter</button>
+        <button class="diff-btn" data-diff="2">⭐⭐ Easy</button>
+        <button class="diff-btn" data-diff="3">⭐⭐⭐ Medium</button>
+      </div>
+    </div>
+
+    <div id="questionsGrid"></div>
+    <div class="empty-state hidden" id="emptyState">
+      <span>🔍</span>
+      <p style="font-weight:800;color:#aaa">No questions match this filter!</p>
+    </div>
+  </main>
+
+  <footer>AEIS Star Academy • Questions aligned with Singapore MOE Primary 1 Curriculum • English & Mathematics</footer>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="celebModal">
+  <div class="modal">
+    <span class="modal-emoji" id="celebEmoji">🎉</span>
+    <h2 id="celebTitle">Brilliant!</h2>
+    <p id="celebMsg">You're doing amazing!</p>
+    <button class="modal-btn" onclick="closeModal()">Keep Going! 🚀</button>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════════════════════════
+// P1 QUESTION BANK — 75 Questions, Difficulty 1-3 only
+// Aligned with Singapore MOE Primary 1 syllabus
+// ════════════════════════════════════════════════════════
+const ALL_QUESTIONS = [
+
+// ── ENGLISH DIFFICULTY 1 (Basic Vocabulary, Letters, Phonics) ──
+{id:1,subject:"english",diff:1,source:"MOE P1 Phonics",type:"mcq",
+ text:"Which picture starts with the letter 'B'? Choose the word that starts with 'B':",
+ options:["Apple","Ball","Cat","Dog"],answer:"Ball"},
+
+{id:2,subject:"english",diff:1,source:"MOE P1 Vocabulary",type:"mcq",
+ text:"Look at this: 🐱 What animal is this?",
+ options:["Dog","Bird","Cat","Fish"],answer:"Cat"},
+
+{id:3,subject:"english",diff:1,source:"MOE P1 Vocabulary",type:"mcq",
+ text:"Which word names something you can eat? 🍎",
+ options:["Chair","Apple","Book","Shoe"],answer:"Apple"},
+
+{id:4,subject:"english",diff:1,source:"MOE P1 Reading",type:"mcq",
+ text:"What colour is the sky on a sunny day? ☀️",
+ options:["Red","Green","Blue","Black"],answer:"Blue"},
+
+{id:5,subject:"english",diff:1,source:"AEIS P1 English",type:"mcq",
+ text:"Which word rhymes with 'cat'?",
+ options:["Dog","Hat","Bus","Fish"],answer:"Hat"},
+
+{id:6,subject:"english",diff:1,source:"MOE P1 Phonics",type:"mcq",
+ text:"Which word starts with the same sound as '🌙 moon'?",
+ options:["Sun","Mat","Mouse","Ball"],answer:"Mouse"},
+
+{id:7,subject:"english",diff:1,source:"MOE P1 Vocabulary",type:"mcq",
+ text:"What do you use to write? ✏️",
+ options:["Spoon","Pencil","Shoe","Bag"],answer:"Pencil"},
+
+{id:8,subject:"english",diff:1,source:"MOE P1 Reading",type:"type-in",
+ text:"Look at the picture: 🌸 Spell the word. It starts with 'F' and ends with 'wer': F_ _ _er",
+ answer:"flower"},
+
+{id:9,subject:"english",diff:1,source:"AEIS P1 Vocab",type:"mcq",
+ text:"How many letters are in the word 'CAT'?",
+ options:["2","3","4","5"],answer:"3"},
+
+{id:10,subject:"english",diff:1,source:"MOE P1 Phonics",type:"mcq",
+ text:"Which word ends with the letter 'g'?",
+ options:["Cat","Dog","Sun","Hat"],answer:"Dog"},
+
+{id:11,subject:"english",diff:1,source:"MOE P1 Vocabulary",type:"mcq",
+ text:"🍊 What colour is an orange?",
+ options:["Yellow","Orange","Red","Purple"],answer:"Orange"},
+
+{id:12,subject:"english",diff:1,source:"MOE P1 Vocabulary",type:"mcq",
+ text:"Which one is an animal? 🐘",
+ options:["Table","Elephant","Chair","Flower"],answer:"Elephant"},
+
+{id:13,subject:"english",diff:1,source:"MOE P1 Reading",type:"mcq",
+ text:"Which word rhymes with 'sun'?",
+ options:["Moon","Fun","Star","Day"],answer:"Fun"},
+
+{id:14,subject:"english",diff:1,source:"AEIS P1 Vocab",type:"mcq",
+ text:"What do you wear on your feet? 👟",
+ options:["Hat","Gloves","Shoes","Shirt"],answer:"Shoes"},
+
+{id:15,subject:"english",diff:1,source:"MOE P1 Phonics",type:"mcq",
+ text:"Which word starts with 'S'?",
+ options:["Ball","Cat","Sun","Dog"],answer:"Sun"},
+
+// ── ENGLISH DIFFICULTY 2 (Simple Sentences, Plurals, Articles) ──
+{id:16,subject:"english",diff:2,source:"MOE P1 Grammar",type:"mcq",
+ text:"Choose the correct word: 'I have ___ apple.'",
+ options:["a","an","the","—"],answer:"an"},
+
+{id:17,subject:"english",diff:2,source:"MOE P1 Grammar",type:"mcq",
+ text:"What is the plural of 'dog'? (More than one dog)",
+ options:["Doges","Dogs","Dogies","Dogss"],answer:"Dogs"},
+
+{id:18,subject:"english",diff:2,source:"MOE P1 Sentence",type:"mcq",
+ text:"Choose the correct sentence:",
+ options:["She have a ball.","He has a cat.","I are happy.","We is playing."],answer:"He has a cat."},
+
+{id:19,subject:"english",diff:2,source:"AEIS P1 Grammar",type:"mcq",
+ text:"Which word means more than one fish? 🐟🐟",
+ options:["Fishs","Fishies","Fish","Fishes"],answer:"Fish"},
+
+{id:20,subject:"english",diff:2,source:"MOE P1 Grammar",type:"mcq",
+ text:"Fill in: 'The dog ___ in the park.' Which word fits?",
+ options:["run","runs","running","ran"],answer:"runs"},
+
+{id:21,subject:"english",diff:2,source:"MOE P1 Reading",type:"mcq",
+ text:"'Tom is happy.' What feeling does Tom have?",
+ options:["Sad","Angry","Happy","Scared"],answer:"Happy"},
+
+{id:22,subject:"english",diff:2,source:"AEIS P1 Sentence",type:"mcq",
+ text:"Choose the correct word: '___ book is on the table.'",
+ options:["A","An","The","—"],answer:"The"},
+
+{id:23,subject:"english",diff:2,source:"MOE P1 Grammar",type:"mcq",
+ text:"What is the plural of 'box'?",
+ options:["Boxs","Boxies","Boxes","Box"],answer:"Boxes"},
+
+{id:24,subject:"english",diff:2,source:"MOE P1 Sentence",type:"type-in",
+ text:"Fill in the missing word: 'I ___ six years old.' (am / is / are)",
+ answer:"am"},
+
+{id:25,subject:"english",diff:2,source:"AEIS P1 Vocab",type:"mcq",
+ text:"'She is tall.' What does 'tall' describe?",
+ options:["An action","A place","A person's size","A colour"],answer:"A person's size"},
+
+{id:26,subject:"english",diff:2,source:"MOE P1 Grammar",type:"mcq",
+ text:"Which word is an action? (verb)",
+ options:["Happy","Blue","Run","Big"],answer:"Run"},
+
+{id:27,subject:"english",diff:2,source:"MOE P1 Sentence",type:"mcq",
+ text:"Choose the correct sentence about the picture 🐕:",
+ options:["The dog run fast.","The dog runs fast.","The dog running fast.","The dog ran fasts."],answer:"The dog runs fast."},
+
+{id:28,subject:"english",diff:2,source:"AEIS P1 Grammar",type:"mcq",
+ text:"How many words are in: 'I like cats'?",
+ options:["2","3","4","5"],answer:"3"},
+
+{id:29,subject:"english",diff:2,source:"MOE P1 Phonics",type:"mcq",
+ text:"Which two words rhyme? (sound the same at the end)",
+ options:["Cat and Dog","Run and Sun","Book and Ball","Tree and Train"],answer:"Run and Sun"},
+
+{id:30,subject:"english",diff:2,source:"MOE P1 Punctuation",type:"mcq",
+ text:"Which sentence has a capital letter at the start? ✅",
+ options:["my name is Tom.","My name is Tom.","my Name is Tom.","My Name is tom."],answer:"My name is Tom."},
+
+// ── ENGLISH DIFFICULTY 3 (Simple comprehension, opposites, describing words) ──
+{id:31,subject:"english",diff:3,source:"MOE P1 Vocabulary",type:"mcq",
+ text:"What is the opposite of 'big'?",
+ options:["Tall","Small","Heavy","Long"],answer:"Small"},
+
+{id:32,subject:"english",diff:3,source:"AEIS P1 Reading",type:"mcq",
+ text:"Read this: 'Sam has a red ball. He kicks it.' What does Sam do with the ball?",
+ options:["Throws it","Kicks it","Catches it","Drops it"],answer:"Kicks it"},
+
+{id:33,subject:"english",diff:3,source:"MOE P1 Vocabulary",type:"mcq",
+ text:"What is the opposite of 'hot'?",
+ options:["Warm","Cold","Cool","Soft"],answer:"Cold"},
+
+{id:34,subject:"english",diff:3,source:"AEIS P1 Grammar",type:"mcq",
+ text:"'The ___ cat sat on the mat.' Which word best describes the cat?",
+ options:["Runs","Yellow","Quickly","Under"],answer:"Yellow"},
+
+{id:35,subject:"english",diff:3,source:"MOE P1 Comprehension",type:"mcq",
+ text:"'May woke up at 7 o'clock. She had breakfast and went to school.' When did May wake up?",
+ options:["6 o'clock","7 o'clock","8 o'clock","9 o'clock"],answer:"7 o'clock"},
+
+{id:36,subject:"english",diff:3,source:"MOE P1 Vocabulary",type:"mcq",
+ text:"What is the opposite of 'day'?",
+ options:["Morning","Noon","Night","Evening"],answer:"Night"},
+
+{id:37,subject:"english",diff:3,source:"AEIS P1 Sentence",type:"mcq",
+ text:"Choose the sentence that makes sense: 🌧️",
+ options:["It rain today.","It is raining today.","It are rain today.","Today rain it."],answer:"It is raining today."},
+
+{id:38,subject:"english",diff:3,source:"MOE P1 Vocabulary",type:"type-in",
+ text:"What do you call a baby dog? It is a p_ _ _ y. (3 letters missing: upp)",
+ answer:"puppy"},
+
+{id:39,subject:"english",diff:3,source:"MOE P1 Grammar",type:"mcq",
+ text:"'She is ___.' Which word describes how she feels? 😊",
+ options:["run","happy","quickly","under"],answer:"happy"},
+
+{id:40,subject:"english",diff:3,source:"AEIS P1 Comprehension",type:"mcq",
+ text:"'Tim has 3 apples. He eats 1.' How many apples does Tim have now?",
+ options:["1","2","3","4"],answer:"2"},
+
+// ── MATHS DIFFICULTY 1 (Counting, Recognition, Basic addition to 10) ──
+{id:41,subject:"math",diff:1,source:"MOE P1 Numbers",type:"mcq",
+ text:"Count the stars: ⭐⭐⭐ How many stars are there?",
+ options:["2","3","4","5"],answer:"3"},
+
+{id:42,subject:"math",diff:1,source:"MOE P1 Addition",type:"mcq",
+ text:"2 + 3 = ?",
+ options:["4","5","6","7"],answer:"5"},
+
+{id:43,subject:"math",diff:1,source:"MOE P1 Numbers",type:"mcq",
+ text:"Which number comes after 5?",
+ options:["4","6","7","3"],answer:"6"},
+
+{id:44,subject:"math",diff:1,source:"MOE P1 Numbers",type:"mcq",
+ text:"🍎🍎🍎🍎 How many apples are there?",
+ options:["3","4","5","6"],answer:"4"},
+
+{id:45,subject:"math",diff:1,source:"MOE P1 Addition",type:"type-in",
+ text:"1 + 1 = ?",
+ answer:"2"},
+
+{id:46,subject:"math",diff:1,source:"MOE P1 Numbers",type:"mcq",
+ text:"Which number is the SMALLEST?",
+ options:["5","3","8","1"],answer:"1"},
+
+{id:47,subject:"math",diff:1,source:"MOE P1 Numbers",type:"mcq",
+ text:"Count: 🐣🐣🐣🐣🐣 How many chicks?",
+ options:["4","5","6","7"],answer:"5"},
+
+{id:48,subject:"math",diff:1,source:"MOE P1 Addition",type:"mcq",
+ text:"4 + 0 = ?",
+ options:["0","3","4","5"],answer:"4"},
+
+{id:49,subject:"math",diff:1,source:"MOE P1 Numbers",type:"mcq",
+ text:"What number comes before 10?",
+ options:["8","9","11","7"],answer:"9"},
+
+{id:50,subject:"math",diff:1,source:"MOE P1 Numbers",type:"mcq",
+ text:"Which number is the BIGGEST?",
+ options:["2","7","4","9"],answer:"9"},
+
+{id:51,subject:"math",diff:1,source:"MOE P1 Shapes",type:"mcq",
+ text:"How many sides does a square have? ⬜",
+ options:["2","3","4","5"],answer:"4"},
+
+{id:52,subject:"math",diff:1,source:"MOE P1 Addition",type:"type-in",
+ text:"3 + 2 = ?",
+ answer:"5"},
+
+{id:53,subject:"math",diff:1,source:"MOE P1 Numbers",type:"mcq",
+ text:"What comes next? 1, 2, 3, ___",
+ options:["2","4","5","6"],answer:"4"},
+
+{id:54,subject:"math",diff:1,source:"MOE P1 Numbers",type:"mcq",
+ text:"🌟🌟 + 🌟 = how many stars?",
+ options:["2","3","4","5"],answer:"3"},
+
+{id:55,subject:"math",diff:1,source:"MOE P1 Shapes",type:"mcq",
+ text:"How many corners does a triangle have? 🔺",
+ options:["2","3","4","5"],answer:"3"},
+
+// ── MATHS DIFFICULTY 2 (Addition/Subtraction to 20, Ordering) ──
+{id:56,subject:"math",diff:2,source:"MOE P1 Addition",type:"mcq",
+ text:"8 + 5 = ?",
+ options:["12","13","14","11"],answer:"13"},
+
+{id:57,subject:"math",diff:2,source:"MOE P1 Subtraction",type:"mcq",
+ text:"10 - 3 = ?",
+ options:["6","7","8","9"],answer:"7"},
+
+{id:58,subject:"math",diff:2,source:"MOE P1 Addition",type:"type-in",
+ text:"7 + 6 = ?",
+ answer:"13"},
+
+{id:59,subject:"math",diff:2,source:"MOE P1 Ordering",type:"mcq",
+ text:"Put in order from SMALLEST to BIGGEST: 5, 2, 8, 1",
+ options:["1,2,5,8","2,1,5,8","8,5,2,1","1,5,2,8"],answer:"1,2,5,8"},
+
+{id:60,subject:"math",diff:2,source:"MOE P1 Subtraction",type:"mcq",
+ text:"Sara has 9 sweets. She gives 4 to her friend. How many does she have left?",
+ options:["4","5","6","7"],answer:"5"},
+
+{id:61,subject:"math",diff:2,source:"MOE P1 Addition",type:"mcq",
+ text:"6 + 7 = ?",
+ options:["12","13","14","11"],answer:"13"},
+
+{id:62,subject:"math",diff:2,source:"MOE P1 Numbers",type:"mcq",
+ text:"Which number is between 7 and 9?",
+ options:["6","8","10","5"],answer:"8"},
+
+{id:63,subject:"math",diff:2,source:"AEIS P1 Math",type:"mcq",
+ text:"Tom has 5 red balls and 3 blue balls. How many balls altogether?",
+ options:["7","8","9","10"],answer:"8"},
+
+{id:64,subject:"math",diff:2,source:"MOE P1 Subtraction",type:"type-in",
+ text:"15 - 7 = ?",
+ answer:"8"},
+
+{id:65,subject:"math",diff:2,source:"MOE P1 Numbers",type:"mcq",
+ text:"Which is the GREATEST number?",
+ options:["12","18","14","11"],answer:"18"},
+
+{id:66,subject:"math",diff:2,source:"MOE P1 Addition",type:"mcq",
+ text:"9 + 9 = ?",
+ options:["16","17","18","19"],answer:"18"},
+
+{id:67,subject:"math",diff:2,source:"MOE P1 Shapes",type:"mcq",
+ text:"A circle has ___ corners.",
+ options:["1","2","3","0"],answer:"0"},
+
+{id:68,subject:"math",diff:2,source:"MOE P1 Subtraction",type:"mcq",
+ text:"20 - 8 = ?",
+ options:["10","11","12","13"],answer:"12"},
+
+{id:69,subject:"math",diff:2,source:"AEIS P1 Math",type:"mcq",
+ text:"There are 10 birds on a tree. 4 fly away. How many are left? 🐦",
+ options:["4","5","6","7"],answer:"6"},
+
+{id:70,subject:"math",diff:2,source:"MOE P1 Patterns",type:"mcq",
+ text:"What comes next? 2, 4, 6, 8, ___",
+ options:["9","10","11","12"],answer:"10"},
+
+// ── MATHS DIFFICULTY 3 (Word problems, simple multiplication, ordinals) ──
+{id:71,subject:"math",diff:3,source:"MOE P1 Word Problems",type:"mcq",
+ text:"Mia has 12 stickers. She gives 5 to Ann. How many stickers does Mia have left?",
+ options:["6","7","8","9"],answer:"7"},
+
+{id:72,subject:"math",diff:3,source:"MOE P1 Ordinals",type:"mcq",
+ text:"Who is 3rd in line? 🏃 First is Ali, second is Ben, ___ is Cara.",
+ options:["First","Second","Third","Fourth"],answer:"Third"},
+
+{id:73,subject:"math",diff:3,source:"MOE P1 Multiplication Intro",type:"mcq",
+ text:"2 groups of 3 apples. How many apples altogether? 🍎🍎🍎 🍎🍎🍎",
+ options:["4","5","6","7"],answer:"6"},
+
+{id:74,subject:"math",diff:3,source:"AEIS P1 Word Problem",type:"mcq",
+ text:"A bag costs $5. How much do 2 bags cost?",
+ options:["$8","$10","$12","$15"],answer:"$10"},
+
+{id:75,subject:"math",diff:3,source:"MOE P1 Word Problem",type:"mcq",
+ text:"There are 7 red fish and 8 blue fish in the tank. How many fish are there altogether? 🐟",
+ options:["14","15","16","17"],answer:"15"},
+
+{id:76,subject:"math",diff:3,source:"MOE P1 Measurement",type:"mcq",
+ text:"Which is longer — a bus 🚌 or a pencil ✏️?",
+ options:["Pencil","Bus","They are the same","Cannot tell"],answer:"Bus"},
+
+{id:77,subject:"math",diff:3,source:"MOE P1 Word Problem",type:"type-in",
+ text:"Dan has 10 marbles. He wins 5 more. How many does he have now?",
+ answer:"15"},
+
+{id:78,subject:"math",diff:3,source:"AEIS P1 Math",type:"mcq",
+ text:"Which is the 2nd shape? 🔴 🔵 🟢 🟡",
+ options:["Red circle","Blue circle","Green circle","Yellow circle"],answer:"Blue circle"},
+
+{id:79,subject:"math",diff:3,source:"MOE P1 Multiplication Intro",type:"mcq",
+ text:"3 children each have 2 balloons 🎈🎈. How many balloons altogether?",
+ options:["4","5","6","7"],answer:"6"},
+
+{id:80,subject:"math",diff:3,source:"MOE P1 Number Bonds",type:"mcq",
+ text:"Which two numbers add up to 10? Number bonds!",
+ options:["4 + 7","3 + 8","6 + 4","5 + 6"],answer:"6 + 4"},
+];
+
+// ═══════════════════════════════════
+// STATE
+// ═══════════════════════════════════
+let score = 0, answered = 0, correct = 0, wrong = 0;
+let currentTab = "all", currentDiff = "all";
+const answeredSet = new Set();
+let shuffledQuestions = [];
+
+// ─── SHUFFLE ───────────────────────
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length-1; i > 0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function shuffleAndRender() {
+  shuffledQuestions = shuffle(ALL_QUESTIONS);
+  render();
+  // Add a fun rotation to shuffle btn
+  const btn = document.querySelector('.shuffle-btn');
+  btn.style.transform = 'rotate(360deg) scale(1.1)';
+  setTimeout(()=>btn.style.transform='',500);
+}
+
+// ─── RENDER ────────────────────────
+function render() {
+  const grid = document.getElementById('questionsGrid');
+  const empty = document.getElementById('emptyState');
+  grid.innerHTML = '';
+
+  const filtered = shuffledQuestions.filter(q => {
+    const s = currentTab === 'all' || q.subject === currentTab;
+    const d = currentDiff === 'all' || q.diff == currentDiff;
+    return s && d;
+  });
+
+  document.getElementById('statTotal').textContent = ALL_QUESTIONS.length;
+  document.getElementById('statCorrect').textContent = correct;
+  document.getElementById('statWrong').textContent = wrong;
+  const acc = answered > 0 ? Math.round((correct/answered)*100) : 0;
+  document.getElementById('statAcc').textContent = acc + '%';
+  document.getElementById('progressText').textContent = `${answered} / ${ALL_QUESTIONS.length} answered`;
+  document.getElementById('progFill').style.width = `${(answered/ALL_QUESTIONS.length)*100}%`;
+  document.getElementById('totalScore').textContent = score;
+
+  if (filtered.length === 0) { empty.classList.remove('hidden'); return; }
+  empty.classList.add('hidden');
+
+  const DIFF_LABELS = {1:'⭐ Starter',2:'⭐⭐ Easy',3:'⭐⭐⭐ Medium'};
+  const DIFF_COLORS = {1:'linear-gradient(135deg,#34C759,#5DE08A)',2:'linear-gradient(135deg,#00C9C9,#007AFF)',3:'linear-gradient(135deg,#FF9500,#FF6B35)'};
+  const SECTION_EMOJIS = {english:{1:'🔤',2:'📝',3:'📚'},math:{1:'🔢',2:'➕',3:'🧮'}};
+
+  let lastKey = null;
+  let cardIndex = 0;
+
+  filtered.forEach((q) => {
+    const sectionKey = q.subject + q.diff;
+    if (sectionKey !== lastKey) {
+      lastKey = sectionKey;
+      const sh = document.createElement('div');
+      sh.className = 'section-header';
+      sh.style.background = DIFF_COLORS[q.diff];
+      sh.style.boxShadow = '0 4px 16px rgba(0,0,0,0.15)';
+      const emoji = (SECTION_EMOJIS[q.subject]||{})[q.diff]||'📌';
+      sh.innerHTML = `
+        <span style="font-size:1.8rem">${emoji}</span>
+        <div>
+          <div class="section-title">${q.subject==='english'?'English':'Mathematics'} — ${DIFF_LABELS[q.diff]}</div>
+          <div class="section-sub">P1 Level • ${q.subject==='english'?'Language & Reading':'Numbers & Problem Solving'}</div>
+        </div>
+      `;
+      grid.appendChild(sh);
+    }
+
+    const card = document.createElement('div');
+    const isAnsweredC = answeredSet.has(q.id+'c');
+    const isAnsweredW = Array.from(answeredSet).some(k=>k.startsWith(q.id+'w'));
+    const isAnswered = isAnsweredC || isAnsweredW;
+
+    card.className = `q-card${isAnsweredC?' correct':isAnsweredW?' wrong':''}`;
+    card.setAttribute('data-diff', q.diff);
+    card.style.animationDelay = `${cardIndex * 0.035}s`;
+    cardIndex++;
+
+    const subEmoji = q.subject==='english'?'📖':'🔢';
+    const LABELS = ['A','B','C','D'];
+
+    let interactiveHTML = '';
+    if (q.type === 'mcq') {
+      const opts = q.options.map((o,i) => {
+        let cls = 'option-btn';
+        if (isAnswered) {
+          if (o === q.answer) cls += ' correct-ans';
+          else if (answeredSet.has(q.id+'w'+i)) cls += ' wrong-ans';
+        }
+        return `<button class="${cls}" data-qid="${q.id}" data-opt="${o}" data-idx="${i}" ${isAnswered?'disabled':''}>
+          <span class="opt-label">${LABELS[i]}</span>${o}
+        </button>`;
+      }).join('');
+      interactiveHTML = `<div class="options-grid">${opts}</div>`;
+    } else {
+      const tiCls = isAnswered ? (isAnsweredC?' correct':' wrong') : '';
+      interactiveHTML = `<div class="type-in-wrap">
+        <input type="text" class="type-input${tiCls}" placeholder="Type your answer here… ✏️"
+          data-qid="${q.id}" id="ti_${q.id}" ${isAnswered?'disabled':''}>
+        <button class="submit-btn" onclick="submitTypeIn(${q.id})" ${isAnswered?'disabled':''}>Check ✓</button>
+      </div>`;
+    }
+
+    const fbHTML = isAnswered ? `
+      <div class="feedback show ${isAnsweredC?'correct-fb':'wrong-fb'}">
+        ${isAnsweredC ? '🎉 Correct! You are a star! ⭐' : `❌ The correct answer is: <strong>${q.answer}</strong> — Keep trying!`}
+      </div>` : `<div class="feedback" id="fb_${q.id}"></div>`;
+
+    card.innerHTML = `
+      <div class="q-header">
+        <div class="q-meta">
+          <div class="q-num">${cardIndex}</div>
+          <span class="q-tag tag-${q.subject}">${subEmoji} ${q.subject==='english'?'English':'Maths'}</span>
+          <span class="diff-badge" data-d="${q.diff}">${DIFF_LABELS[q.diff]}</span>
+        </div>
+        <span class="q-source">${q.source}</span>
+      </div>
+      <div class="q-text">${q.text}</div>
+      ${interactiveHTML}
+      ${fbHTML}
+    `;
+    grid.appendChild(card);
+  });
+
+  // Bind MCQ
+  grid.querySelectorAll('.option-btn:not([disabled])').forEach(btn => {
+    btn.addEventListener('click', () => {
+      handleAnswer(parseInt(btn.dataset.qid), btn.dataset.opt, btn.dataset.idx, btn);
+    });
+  });
+
+  // Bind enter key on type-in
+  grid.querySelectorAll('.type-input:not([disabled])').forEach(inp => {
+    inp.addEventListener('keydown', e => {
+      if (e.key === 'Enter') submitTypeIn(parseInt(inp.dataset.qid));
+    });
+  });
+}
+
+function handleAnswer(qid, chosen, idx, btn) {
+  const q = ALL_QUESTIONS.find(x=>x.id===qid);
+  if (!q || answeredSet.has(qid+'c') || Array.from(answeredSet).some(k=>k.startsWith(qid+'w'))) return;
+
+  const isCorrect = chosen === q.answer;
+  const card = btn.closest('.q-card');
+  const allBtns = card.querySelectorAll('.option-btn');
+  const fb = document.getElementById(`fb_${qid}`);
+
+  allBtns.forEach(b => {
+    b.disabled = true;
+    if (b.dataset.opt === q.answer) b.classList.add('correct-ans');
+  });
+
+  if (isCorrect) {
+    answeredSet.add(qid+'c');
+    btn.classList.add('correct-ans');
+    fb.textContent = '🎉 Correct! You are a star! ⭐';
+    fb.className = 'feedback show correct-fb';
+    card.classList.add('correct');
+    score += q.diff * 10;
+    correct++;
+    launchBurst(btn);
+    if (Math.random() < 0.2) showModal();
+  } else {
+    answeredSet.add(qid+'w'+idx);
+    answeredSet.add(qid+'w');
+    btn.classList.add('wrong-ans');
+    fb.innerHTML = `❌ The correct answer is: <strong>${q.answer}</strong> — Keep trying! 💪`;
+    fb.className = 'feedback show wrong-fb';
+    card.classList.add('wrong');
+    wrong++;
+  }
+  answered++;
+  fb.style.display = 'flex';
+  updateStats();
+}
+
+window.submitTypeIn = function(qid) {
+  const q = ALL_QUESTIONS.find(x=>x.id===qid);
+  const inp = document.getElementById(`ti_${qid}`);
+  if (!q || !inp || answeredSet.has(qid+'c') || answeredSet.has(qid+'w')) return;
+  const userVal = inp.value.trim().toLowerCase();
+  const fb = document.getElementById(`fb_${qid}`);
+  const card = inp.closest('.q-card');
+  const btn = card.querySelector('.submit-btn');
+  inp.disabled = true; if(btn) btn.disabled = true;
+  const isCorrect = userVal === q.answer.toLowerCase();
+  if (isCorrect) {
+    answeredSet.add(qid+'c');
+    inp.classList.add('correct');
+    fb.textContent = '🎉 Correct! You are a star! ⭐';
+    fb.className = 'feedback show correct-fb';
+    card.classList.add('correct');
+    score += q.diff * 10;
+    correct++;
+    launchBurst(inp);
+    if (Math.random() < 0.25) showModal();
+  } else {
+    answeredSet.add(qid+'w');
+    inp.classList.add('wrong');
+    fb.innerHTML = `❌ The correct answer is: <strong>${q.answer}</strong> — Keep trying! 💪`;
+    fb.className = 'feedback show wrong-fb';
+    card.classList.add('wrong');
+    wrong++;
+  }
+  answered++;
+  fb.style.display = 'flex';
+  updateStats();
+};
+
+function updateStats() {
+  document.getElementById('statCorrect').textContent = correct;
+  document.getElementById('statWrong').textContent = wrong;
+  const acc = answered > 0 ? Math.round((correct/answered)*100) : 0;
+  document.getElementById('statAcc').textContent = acc + '%';
+  document.getElementById('progressText').textContent = `${answered} / ${ALL_QUESTIONS.length} answered`;
+  document.getElementById('progFill').style.width = `${(answered/ALL_QUESTIONS.length)*100}%`;
+  document.getElementById('totalScore').textContent = score;
+}
+
+// ─── BURST ─────────────────────────
+function launchBurst(el) {
+  const rect = el.getBoundingClientRect();
+  const colors = ['#FF6B35','#FFD93D','#34C759','#007AFF','#FF9500','#AF52DE','#FF6B9D'];
+  const burst = document.createElement('div');
+  burst.className = 'burst';
+  burst.style.left = (rect.left + rect.width/2) + 'px';
+  burst.style.top = (rect.top + rect.height/2) + 'px';
+  document.body.appendChild(burst);
+  for (let i=0;i<16;i++){
+    const p = document.createElement('div');
+    p.className = 'burst-piece';
+    const angle = (i/16)*360;
+    const dist = 45+Math.random()*50;
+    const tx = Math.cos(angle*Math.PI/180)*dist;
+    const ty = Math.sin(angle*Math.PI/180)*dist;
+    p.style.cssText=`background:${colors[i%colors.length]};--tx:${tx}px;--ty:${ty}px;--r:${Math.random()*360}deg;animation-duration:${0.7+Math.random()*0.3}s;`;
+    burst.appendChild(p);
+  }
+  setTimeout(()=>burst.remove(), 1100);
+}
+
+// ─── MODAL ─────────────────────────
+function showModal() {
+  const emojis = ['🎉','🌟','🏆','🎊','🚀','🦄','🎈','🌈'];
+  const titles = ['Superstar!','Amazing!','Brilliant!','You Rock!','Fantastic!','Well Done!'];
+  const msgs = [
+    `You now have ${score} stars! Keep going! 🚀`,
+    `You're getting so smart! ⭐ ${score} stars!`,
+    `Your brain is growing! ${score} stars earned! 🧠`,
+    `Keep up the great work! ${score} stars! 🌟`,
+  ];
+  document.getElementById('celebEmoji').textContent = emojis[Math.floor(Math.random()*emojis.length)];
+  document.getElementById('celebTitle').textContent = titles[Math.floor(Math.random()*titles.length)];
+  document.getElementById('celebMsg').textContent = msgs[Math.floor(Math.random()*msgs.length)];
+  document.getElementById('celebModal').classList.add('show');
+}
+window.closeModal = ()=>document.getElementById('celebModal').classList.remove('show');
+
+// ─── TABS / FILTERS ────────────────
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    currentTab = btn.dataset.tab;
+    render();
+  });
+});
+document.querySelectorAll('.diff-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.diff-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    currentDiff = btn.dataset.diff;
+    render();
+  });
+});
+
+// ─── INIT: Shuffle on every page load ──
+shuffleAndRender();
+</script>
+</body>
+</html>
